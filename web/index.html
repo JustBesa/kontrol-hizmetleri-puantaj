@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontrol Hizmetleri Puantaj Cetveli</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">TARIM VE ORMAN BAKANLIĞINA BAĞLI VETERİNER HEKİMLER İÇİN</p>
+      <h1>Kontrol Hizmetleri Puantaj Cetveli</h1>
+      <p class="subtitle">Aylık resmi kontrol kayıtlarını düzenlemek, SQLite ile saklamak ve tek sayfa çıktı almak için bağımsız yardımcı uygulama</p>
+    </div>
+
+    <div class="header-actions">
+      <span id="saveStatus" class="save-status" aria-live="polite">Kaydedildi</span>
+      <button id="backupButton" class="button button-secondary" type="button">SQLite Yedeği Al</button>
+      <button id="restoreButton" class="button button-secondary" type="button">Yedek Yükle</button>
+      <button id="openDataFolderButton" class="button button-secondary" type="button">Veri Klasörü</button>
+      <button id="printButton" class="button button-primary" type="button">Yazdır / PDF</button>
+      <button id="closeAppButton" class="button button-danger" type="button">Uygulamayı Kapat</button>
+      <input id="restoreInput" type="file" accept=".db,application/vnd.sqlite3,application/octet-stream" hidden>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="control-panel" aria-label="Takvim seçimi">
+      <div class="year-control">
+        <label for="yearSelect">Yıl</label>
+        <select id="yearSelect"></select>
+        <button id="addYearButton" class="icon-button" type="button" title="Yeni yıl ekle" aria-label="Yeni yıl ekle">+</button>
+      </div>
+
+      <div class="summary-badge">
+        <span>Seçili ay toplamı</span>
+        <strong id="liveTotal">0 Gün</strong>
+      </div>
+
+      <div class="legend">
+        <span><i class="legend-box weekday-box"></i>Hafta içi</span>
+        <span><i class="legend-box weekend-box"></i>Boş hafta sonu</span>
+        <span><i class="legend-box entered-weekend-box"></i>Veri girilmiş hafta sonu</span>
+      </div>
+    </section>
+
+    <nav id="monthTabs" class="month-tabs" aria-label="Aylar"></nav>
+
+    <section id="formCard" class="form-card">
+      <div class="print-title">
+        <h2>EK.1 KONTROL HİZMETLERİNDE İLAVE ÖDEME PUANTAJ TABLOSU</h2>
+        <div class="period-row" id="periodLabel"></div>
+      </div>
+
+      <div class="table-scroll">
+        <table id="entryTable">
+          <colgroup>
+            <col class="col-date">
+            <col class="col-control">
+            <col class="col-description">
+            <col class="col-hours">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>TARİH</th>
+              <th>RESMİ KONTROL TÜRÜ (1)</th>
+              <th>AÇIKLAMA (3)</th>
+              <th>ÇALIŞMA SAATİ</th>
+            </tr>
+          </thead>
+          <tbody id="entryBody"></tbody>
+          <tfoot>
+            <tr class="total-row">
+              <td></td>
+              <td>TOPLAM</td>
+              <td><strong id="printTotal">0 Gün (7)</strong></td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <footer class="signature-area">
+        <section class="signature-block approver-block">
+          <strong>ONAYLAYAN BİRİM AMİRİ</strong>
+          <label>
+            <span>Adı Soyadı</span>
+            <input id="approvedByInput" class="signature-input" type="text" autocomplete="off">
+          </label>
+          <label>
+            <span>Unvan</span>
+            <input id="approvedTitleInput" class="signature-input" type="text" autocomplete="off">
+          </label>
+          <div class="signature-mark">İmza:</div>
+        </section>
+
+        <section class="signature-block preparer-block">
+          <strong>VETERİNER HEKİM</strong>
+          <label>
+            <span>Adı Soyadı</span>
+            <input id="preparedByInput" class="signature-input" type="text" autocomplete="off">
+          </label>
+          <label>
+            <span>Unvan</span>
+            <input id="preparedTitleInput" class="signature-input" type="text" autocomplete="off">
+          </label>
+          <div class="signature-mark">İmza:</div>
+        </section>
+      </footer>
+    </section>
+
+    <section class="bottom-actions">
+      <button id="clearMonthButton" class="button button-danger" type="button">Seçili Ayı Temizle</button>
+      <p id="storageInfo">Veriler yerel SQLite veritabanına otomatik kaydedilir. Günlük .db yedekleme etkindir.</p>
+    </section>
+  </main>
+
+  <aside class="developer-credit" aria-label="Geliştirici bilgisi">
+    <span>Geliştirici:</span>
+    <a href="https://github.com/JustBesa" target="_blank" rel="noopener noreferrer">JustBesa · GitHub</a>
+  </aside>
+
+  <aside id="firstLaunchNotice" class="first-launch-notice" role="status" aria-live="polite" hidden>
+    <button id="dismissWelcomeButton" class="welcome-close" type="button" aria-label="Bildirimi kapat">×</button>
+    <strong>Teşekkür ederim!</strong>
+    <p>Programı GitHub üzerinden indirdiğiniz ve projeme destek olduğunuz için teşekkür ederim.</p>
+    <a href="https://github.com/JustBesa" target="_blank" rel="noopener noreferrer">github.com/JustBesa</a>
+  </aside>
+
+  <datalist id="controlTypeSuggestions"></datalist>
+  <datalist id="descriptionSuggestions"></datalist>
+  <datalist id="hoursSuggestions">
+    <option value="08:00-17:00"></option>
+    <option value="08:00-12:00"></option>
+    <option value="13:00-17:00"></option>
+  </datalist>
+
+  <script src="script.js"></script>
+</body>
+</html>

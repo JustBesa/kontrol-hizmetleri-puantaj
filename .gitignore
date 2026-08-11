@@ -1,0 +1,25 @@
+# Derlenmiş uygulamalar
+*.exe
+
+# SQLite veri dosyaları
+*.db
+*.db-shm
+*.db-wal
+*.db.previous
+*.db.import
+
+# Yedekler
+Yedekler/
+backups/
+
+# Geçici/log dosyaları
+*.tmp
+*.log
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Editör
+.vscode/
+.idea/

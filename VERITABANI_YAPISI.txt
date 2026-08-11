@@ -1,0 +1,45 @@
+KONTROL HİZMETLERİ PUANTAJ CETVELİ - SQLITE VERİTABANI
+
+Veritabanı:
+%APPDATA%\KontrolHizmetleriPuantaj\kontrol-puantaj.db
+
+TABLOLAR
+
+app_state
+- selected_year
+- selected_month
+
+years
+- year
+
+settings
+- prepared_by
+- prepared_title
+- approved_by
+- approved_title
+
+month_signatures
+- year
+- month
+- prepared_by
+- prepared_title
+- approved_by
+- approved_title
+
+entries
+- year
+- month
+- day
+- control_type
+- description
+- hours
+
+metadata
+- app_id = kontrol-hizmetleri-puantaj
+- schema_version
+- last_saved_at
+- welcome_notice_v1_seen
+
+YEDEKLEME
+Yedekler klasöründe otomatik-YYYY-MM-DD.db ve manuel-YYYY-MM-DD_HH-MM-SS.db dosyaları tutulur.
+En fazla son 90 yedek saklanır.

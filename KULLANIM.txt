@@ -1,0 +1,25 @@
+KONTROL HİZMETLERİ PUANTAJ CETVELİ - KULLANIM
+
+1) Uygulamayı açın.
+2) Yıl ve ayı seçin.
+3) Günlük alanlara Resmi Kontrol Türü, Açıklama ve Çalışma Saati girin.
+4) Kayıtlar otomatik olarak SQLite veritabanına yazılır.
+5) Dolu günler otomatik sayılır.
+6) Boş hafta sonları gri görünür. Veri girilmiş hafta sonu beyaza döner.
+7) Veteriner hekim ve onaylayan birim amiri bilgileri düzenlenebilir.
+8) Yazdır / PDF düğmesi ile A4 dikey tek sayfa çıktı alın.
+9) SQLite Yedeği Al ile manuel yedek oluşturun.
+10) Veri Klasörü düğmesi kayıt ve yedek klasörünü açar.
+
+VERİ KONUMU
+%APPDATA%\KontrolHizmetleriPuantaj\kontrol-puantaj.db
+
+YEDEKLER
+%APPDATA%\KontrolHizmetleriPuantaj\Yedekler
+
+GELİŞTİRİCİ
+JustBesa
+https://github.com/JustBesa
+
+NOT
+Bu uygulama bağımsız yardımcı yazılımdır; Tarım ve Orman Bakanlığının resmi yazılımı değildir.
