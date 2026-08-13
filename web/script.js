@@ -337,7 +337,7 @@ function countEnteredDays() {
 function updateTotal() {
   const total = countEnteredDays();
   liveTotal.textContent = `${total} Gün`;
-  printTotal.textContent = `${total} Gün (7)`;
+  printTotal.textContent = `Gün (${total})`;
 }
 
 function collectSuggestions(field) {
